@@ -1,0 +1,46 @@
+{
+  "request": {
+    "stock": [
+      {
+        "bin": "A",
+        "sku": "p",
+        "units": 10
+      }
+    ],
+    "moves": [
+      {
+        "from": "A",
+        "to": "B",
+        "sku": "p",
+        "units": 6
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "sku": "p",
+        "units": 7
+      }
+    ]
+  },
+  "result": {
+    "accepted": 1,
+    "rejected": [
+      {
+        "line": 1,
+        "available": 4
+      }
+    ],
+    "stock": [
+      {
+        "bin": "A",
+        "sku": "p",
+        "units": 4
+      },
+      {
+        "bin": "B",
+        "sku": "p",
+        "units": 6
+      }
+    ]
+  }
+}

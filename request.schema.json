@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "stock": {
+      "maxItems": 300,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bin": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "sku": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "bin",
+          "sku",
+          "units"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "moves": {
+      "maxItems": 300,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "sku": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "units": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "sku",
+          "units"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "stock",
+    "moves"
+  ],
+  "additionalProperties": false
+}
